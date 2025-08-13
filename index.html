@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoxjaxon — Dasturchi Portfoliom</title>
+    <meta name="description" content="Shoxjaxonning portfoliosi. Veb-dasturlash loyihalari (HTML, CSS, JS) va Python.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: linear-gradient(180deg, #f0f4f8, #e5e9ef);
+            --surface: #ffffff;
+            --muted: #6b7280;
+            --accent: #d97706;
+            --accent-2: #b45309;
+            --text: #0f172a;
+            --card-shadow: 0 10px 40px rgba(16, 24, 40, 0.08);
+            --border: #d1d8e0;
+            --trans-dur: 350ms;
+        }
+        [data-theme="dark"] {
+            --bg: linear-gradient(180deg, #1a202c, #11151b);
+            --surface: #2d3748;
+            --muted: #a0aec0;
+            --accent: #f59e0b;
+            --accent-2: #f97316;
+            --text: #e2e8f0;
+            --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            --border: #4a5568;
+        }
+
+        /* General styles */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            scroll-behavior: smooth;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            transition: background var(--trans-dur), color var(--trans-dur);
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+        a { color: var(--accent); text-decoration: none; transition: color var(--trans-dur); }
+        a:hover { color: var(--accent-2); }
+        .muted { color: var(--muted); }
+
+        /* Asosiy bo'limlar */
+        .card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 1.5rem;
+            transition: transform var(--trans-dur) ease, box-shadow var(--trans-dur) ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fade-in 1s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 15px 50px rgba(16, 24, 40, 0.1); }
+        .card.active { opacity: 1; transform: translateY(0); }
+        h2.section-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; color: var(--accent); }
+
+        /* Animatsiya uchun qo'shimcha CSS */
+        @keyframes fade-in {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        /* Va hokazo... */
+
+        /* Header (Yangi qo'shimcha) */
+        .header-nav {
+            position: sticky; top: 0; z-index: 1000;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .header-nav .container {
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; }
+        .nav-links a {
+            margin-left: 1.5rem;
+            font-weight: 600;
+            color: var(--text);
+            padding-bottom: 5px;
+            position: relative;
+        }
+        .nav-links a:hover::after {
+            content: ''; position: absolute; left: 0; bottom: 0;
+            width: 100%; height: 2px;
+            background: var(--accent);
+            animation: expand 0.3s forwards;
+        }
+        @keyframes expand { from { width: 0; } to { width: 100%; } }
+
+        /* Hero Section */
+        .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2rem 0; }
+        .hero-avatar {
+            width: 120px; height: 120px; border-radius: 50%; border: 4px solid var(--accent); object-fit: cover;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(217, 119, 6, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
+        }
+        .hero h1 { font-size: 2.5rem; font-weight: 800; margin: 1rem 0 0.5rem; }
+        .hero p.bio { color: var(--muted); font-size: 1.1rem; max-width: 600px; }
+        #typing-text::after {
+            content: '|'; display: inline;
+            animation: blink-caret 0.75s step-end infinite;
+            border-right: 2px solid var(--text); margin-left: 5px;
+        }
+        @keyframes blink-caret { from, to { border-color: transparent; } 50% { border-color: var(--text); } }
+        .btn-group { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .btn {
+            display: flex; align-items: center; justify-content: center; padding: 14px 30px;
+            border-radius: 999px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+            box-shadow: var(--card-shadow); border: 2px solid transparent;
+        }
+        .btn-primary { background-color: var(--accent); color: white; }
+        .btn-primary:hover { background-color: var(--accent-2); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4); }
+        .btn-secondary { background-color: transparent; color: var(--accent); border: 2px solid var(--accent); }
+        .btn-secondary:hover { background-color: var(--accent); color: white; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4); }
+        
+        /* Loyihalar */
+        .projects-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+        .project-card {
+            display: flex; align-items: flex-start; gap: 1.5rem;
+            padding: 1.5rem; border-radius: 16px; background: var(--surface);
+            border: 1px solid var(--border); box-shadow: var(--card-shadow);
+            transition: transform var(--trans-dur) ease, box-shadow var(--trans-dur) ease;
+        }
+        .project-card:hover { transform: translateY(-8px); box-shadow: 0 15px 50px rgba(16, 24, 40, 0.1); }
+        .project-image-container {
+            width: 150px; height: 100px; overflow: hidden; border-radius: 12px; flex-shrink: 0;
+        }
+        .project-image { width: 100%; height: 100%; object-fit: cover; }
+        .project-content h3 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+        .project-content p { margin: 0; font-size: 0.95rem; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .chip {
+            background-color: var(--border); color: var(--muted); padding: 6px 12px;
+            border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+        }
+        .project-card-actions { margin-top: 1rem; }
+        .project-card-actions .btn { padding: 8px 20px; }
+
+        /* Skills */
+        .skills-list { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-badge {
+            background-color: var(--border); color: var(--text); padding: 8px 16px; border-radius: 999px;
+            font-size: 0.9rem; font-weight: 600; transition: background-color var(--trans-dur), color var(--trans-dur);
+        }
+        
+        /* Kontakt */
+        .contact-input {
+            width: 100%; padding: 12px; border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+            color: var(--text);
+            transition: border-color var(--trans-dur);
+        }
+        .contact-input:focus { border-color: var(--accent); outline: none; }
+        .social-links { margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center; }
+        .social-link {
+            width: 50px; height: 50px; border-radius: 50%;
+            background-color: var(--border); color: var(--text);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; transition: transform var(--trans-dur), background-color var(--trans-dur);
+        }
+        .social-link:hover { transform: translateY(-5px) scale(1.1); background-color: var(--accent); color: white; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle-btn {
+            position: fixed; bottom: 20px; right: 20px; z-index: 100;
+            padding: 12px 20px; border-radius: 999px; font-weight: 600;
+            cursor: pointer; background-color: var(--surface); color: var(--text);
+            border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all var(--trans-dur);
+        }
+        .theme-toggle-btn:hover { background-color: var(--bg); transform: scale(1.05); }
+
+        @media (max-width: 600px) {
+            .header-nav .container { flex-direction: column; gap: 1rem; }
+            .nav-links a { margin: 0 0.5rem; }
+            .hero h1 { font-size: 2rem; }
+            .hero p.bio { font-size: 1rem; }
+            .btn-group { flex-direction: column; width: 100%; }
+            .project-card { flex-direction: column; align-items: center; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="header-nav">
+        <div class="container">
+            <a href="#" class="logo">Shoxjaxon</a>
+            <div class="nav-links">
+                <a href="#about">Men haqimda</a>
+                <a href="#projects">Loyihalar</a>
+                <a href="#skills">Ko'nikmalar</a>
+                <a href="#contact">Bog'lanish</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <header class="hero">
+            <img src="./Colorfulness-font-line-magenta-pattern-electric-blue-event-symmetry-circle-2027639.jpg" alt="Shoxjaxon's profile picture" class="hero-avatar">
+            <h1><span id="typing-text"></span></h1>
+            <p class="bio">
+                Veb-dasturchi, dizayner va kreativ g'oyalar egasi. 
+                Hozirda HTML, CSS, JavaScript va Python (Flask) texnologiyalarida ishlayman.
+            </p>
+            <div class="btn-group">
+                <a href="#projects" class="btn btn-primary"><i class="fas fa-code" style="margin-right: 8px;"></i> Loyihalarim</a>
+                <a href="#contact" class="btn btn-secondary"><i class="fas fa-envelope" style="margin-right: 8px;"></i> Bog'lanish</a>
+            </div>
+        </header>
+
+        <main>
+            <section id="about" class="card">
+                <h2 class="section-title">Men haqimda 🧐</h2>
+                <p>
+                    Assalomu alaykum! Ismim <b>Shoxjaxon</b>, do'stlarim "shox" deb chaqirishadi. 
+                    Dasturlash va dizayn meni doim ilhomlantirgan. Veb-dasturlash yo'nalishida 
+                    ko'plab loyihalar ustida ishlayapman.
+                </p>
+            </section>
+            
+            <section id="projects">
+                <h2 class="section-title">Eng so'nggi loyihalarim 🚀</h2>
+                <div class="projects-grid">
+                    <a href="https://king-kong0505.github.io/SmartTech-HUB/" target="_blank" class="project-card">
+                        <div class="project-image-container">
+                            <img src="./Colorfulness-font-line-magenta-pattern-electric-blue-event-symmetry-circle-2027639.jpg" alt="Loyihaning rasmi" class="project-image">
+                        </div>
+                        <div class="project-content">
+                            <h3>Eng chiroyli dasturim</h3>
+                            <p class="muted">Mazali taomlar, tezkor xizmat va mijozlar fikriga asoslangan veb-sayt.</p>
+                            <div class="chips">
+                                <span class="chip">HTML</span>
+                                <span class="chip">CSS</span>
+                                <span class="chip">JS</span>
+                            </div>
+                            <div class="project-card-actions">
+                                <span class="btn btn-secondary">GitHub-da ko'rish</span>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <a href="https://king-kong0505.github.io/SmartTech-HUB/" target="_blank" class="project-card">
+                        <div class="project-image-container">
+                            <img src="./Colorfulness-font-line-magenta-pattern-electric-blue-event-symmetry-circle-2027639.jpg" alt="Loyihaning rasmi" class="project-image">
+                        </div>
+                        <div class="project-content">
+                            <h3>SmartTech-HUB</h3>
+                            <p class="muted">Zamonaviy texnologiyalar va gadjetlar uchun mo'ljallangan veb-sayt.</p>
+                            <div class="chips">
+                                <span class="chip">HTML</span>
+                                <span class="chip">CSS</span>
+                                <span class="chip">JS</span>
+                            </div>
+                             <div class="project-card-actions">
+                                <span class="btn btn-secondary">GitHub-da ko'rish</span>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="project-card">
+                        <div class="project-image-container">
+                            <img src="./Colorfulness-font-line-magenta-pattern-electric-blue-event-symmetry-circle-2027639.jpg" alt="Yangi loyiha uchun joy" class="project-image">
+                        </div>
+                        <div class="project-content">
+                            <h3>Yangi loyiha</h3>
+                            <p class="muted">Kelajakda yaratmoqchi bo'lgan loyiha uchun namuna kartasi.</p>
+                            <div class="chips">
+                                <span class="chip">HTML</span>
+                                <span class="chip">CSS</span>
+                                <span class="chip">JS</span>
+                            </div>
+                             <div class="project-card-actions">
+                                <span class="btn btn-secondary">GitHub-da ko'rish</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+            
+            <section id="goals" class="card">
+                <h2 class="section-title">Mening maqsadlarim ✨</h2>
+                <p>
+                    Mening uzoq muddatli maqsadim - O'zbekistonda IT sohasini rivojlantirishga hissa qo'shish. 
+                    Kelajakda kuchli dasturchilar jamoasini shakllantirib, global bozorga chiqadigan
+                    "Sensorika IT" nomli loyihani yaratish niyatidaman.
+                </p>
+            </section>
+            
+            <section id="skills" class="card">
+                <h2 class="section-title">Ko'nikmalarim 🛠️</h2>
+                <div class="skills-list">
+                    <span class="skill-badge">HTML5</span>
+                    <span class="skill-badge">CSS3</span>
+                    <span class="skill-badge">JavaScript (ES6+)</span>
+                    <span class="skill-badge">Python</span>
+                    <span class="skill-badge">Flask</span>
+                    <span class="skill-badge">Git & GitHub</span>
+                </div>
+            </section>
+            
+            <section id="fav-tech" class="card">
+                <h2 class="section-title">Sevimli texnologiyalarim 💻</h2>
+                <p>
+                    Front-end yo'nalishida <b>React</b> va <b>Vue.js</b> kutubxonalarini o'rganishni rejalashtirganman. 
+                    Backend sohasida esa <b>Node.js</b> va <b>Django</b> frameworklari meni juda qiziqtiradi.
+                    Ma'lumotlar bazasi uchun <b>PostgreSQL</b> va <b>MongoDB</b> ni o'zlashtirishni maqsad qilganman.
+                </p>
+            </section>
+            
+            <section id="contact" class="card">
+                <h2 class="section-title">Meni bilan bog'laning ✉️</h2>
+                <form>
+                    <div style="display:flex; flex-direction:column; gap:1rem;">
+                        <input type="text" placeholder="Ismingiz" class="contact-input" required>
+                        <input type="email" placeholder="Email (ixtiyoriy)" class="contact-input">
+                        <textarea placeholder="Xabaringiz..." class="contact-input" rows="5"></textarea>
+                        <button type="submit" class="btn btn-primary">Yuborish</button>
+                    </div>
+                </form>
+                <div class="social-links">
+                    <a href="https://t.me/king_kong0505" target="_blank" class="social-link" title="Telegram">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="https://github.com/king-kong0505" target="_blank" class="social-link" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" target="_blank" class="social-link" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" target="_blank" class="social-link" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        &copy; 2025 Shoxjaxon. Barcha huquqlar himoyalangan.
+    </footer>
+
+    <button id="theme-toggle" class="theme-toggle-btn">
+        <i class="fas fa-sun"></i> Yorqin rejim
+    </button>
+
+    <script>
+        // Typing animation
+        const typingText = document.getElementById('typing-text');
+        const text = "Salom, men Shoxjaxonman 👋";
+        let i = 0;
+        let isDeleting = false;
+        let speed = 100;
+
+        function type() {
+            const currentText = text.substring(0, i);
+            typingText.textContent = currentText;
+
+            if (!isDeleting && i < text.length) {
+                i++;
+                setTimeout(type, speed);
+            } else if (isDeleting && i > 0) {
+                i--;
+                setTimeout(type, speed);
+            } else if (i === text.length) {
+                isDeleting = true;
+                setTimeout(type, 2000); 
+            } else if (i === 0) {
+                isDeleting = false;
+                setTimeout(type, 500); 
+            }
+        }
+        
+        window.addEventListener('load', () => {
+            type();
+            
+            // Animatsiya: elementlar sahifaga kirishda sekin paydo bo'lishi
+            const cards = document.querySelectorAll('.card');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            cards.forEach(card => observer.observe(card));
+        });
+
+        // Theme Toggle
+        (function(){
+            const html = document.documentElement;
+            const key = 'shox-theme';
+            const saved = localStorage.getItem(key);
+            const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const toggle = document.getElementById('theme-toggle');
+            
+            if (saved) {
+                html.setAttribute('data-theme', saved);
+            } else if (isDarkMode) {
+                html.setAttribute('data-theme', 'dark');
+            }
+
+            function updateToggleText() {
+                const isDark = html.getAttribute('data-theme') === 'dark';
+                toggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Yorqin rejim' : '<i class="fas fa-moon"></i> Qorongʻi rejim';
+            }
+            updateToggleText();
+
+            toggle.addEventListener('click', () => {
+                const nextTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', nextTheme);
+                localStorage.setItem(key, nextTheme);
+                updateToggleText();
+            });
+        })();
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
